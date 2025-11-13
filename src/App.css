@@ -1,0 +1,229 @@
+/* Reset default browser styles for consistent rendering */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Main app container with full viewport height and smooth transitions */
+.app {
+  min-height: 100vh;
+  transition: all 0.3s ease;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Light theme with purple gradient background */
+.app.light {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #333;
+}
+
+/* Dark theme with gray gradient background */
+.app.dark {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: #ecf0f1;
+}
+
+/* Main content container with centered layout and flexbox column */
+.container {
+  max-width: 90vw;
+  margin: 0 auto;
+  padding: 0.5vh 1vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header section with title and theme toggle button */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1vh;
+  flex-shrink: 0;
+}
+
+/* Game title with responsive sizing and text shadow */
+.header h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Circular theme toggle button with responsive sizing */
+.theme-toggle {
+  background: none;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  width: 6vw;
+  height: 6vw;
+  max-width: 50px;
+  max-height: 50px;
+  min-width: 35px;
+  min-height: 35px;
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Theme toggle hover effect with scale and background */
+.theme-toggle:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Main game area containing hangman display, word, and controls */
+.game-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75vh;
+  flex: 1;
+  justify-content: flex-start;
+}
+
+/* Container for ASCII hangman drawing with glass effect */
+.hangman-display {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.5vh 1vw;
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+}
+
+/* ASCII art styling with monospace font for hangman figure */
+.hangman-display pre {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(0.65rem, 1.3vw, 0.9rem);
+  line-height: 1;
+  text-align: center;
+}
+
+/* Word display showing guessed letters and blanks */
+.word-display h2 {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  letter-spacing: 0.3vw;
+  text-align: center;
+  min-height: 5vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Game information text (attempts remaining, etc.) */
+.game-info {
+  text-align: center;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  flex-shrink: 0;
+}
+
+/* Victory message styling in green */
+.win-message {
+  color: #2ecc71;
+  font-weight: bold;
+  margin-top: 1vh;
+}
+
+/* Game over message styling in red */
+.lose-message {
+  color: #e74c3c;
+  font-weight: bold;
+  margin-top: 1vh;
+}
+
+/* Grid layout for alphabet letter buttons */
+.alphabet {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 0.4vw;
+  max-width: 75vw;
+  margin: 0.5vh 0 0 0;
+  flex-shrink: 0;
+}
+
+/* Individual letter button with square aspect ratio */
+.letter-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  color: inherit;
+  font-size: clamp(1.6rem, 3.6vw, 2rem);
+  font-weight: bold;
+  padding: 2vh 1vw;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 8vh;
+  aspect-ratio: 1;
+}
+
+/* Letter button hover effect with lift animation */
+.letter-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Disabled state for already guessed letters */
+.letter-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Red background for used/guessed letters */
+.letter-btn.used {
+  background: rgba(231, 76, 60, 0.3);
+}
+
+/* New game button with blue gradient and shadow */
+.new-game-btn {
+  background: linear-gradient(45deg, #3498db, #2980b9);
+  border: none;
+  border-radius: 15px;
+  color: white;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-weight: bold;
+  padding: 0.75vh 1.5vw;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  margin-top: 1vh;
+}
+
+/* New game button hover effect with enhanced shadow */
+.new-game-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Deeper blue for new game button in dark mode */
+.app.dark .new-game-btn {
+  background: linear-gradient(45deg, #1a5490, #0d3a5f);
+}
+
+/* Tablet responsive layout: 8-column grid for letters */
+@media (max-width: 768px) {
+  .alphabet {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0.75vw;
+  }
+
+  .letter-btn {
+    padding: 1.5vh 0.5vw;
+  }
+
+  .container {
+    padding: 0.25vh 0.5vw;
+  }
+}
+
+/* Mobile responsive layout: 6-column grid and stacked header */
+@media (max-width: 480px) {
+  .alphabet {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 1vh;
+  }
+}
